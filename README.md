@@ -21,12 +21,18 @@ We present **MotionTransformer**, a novel architecture combining Temporal-Social
 
 ```mermaid
 flowchart TD
-    OT[Observed Trajectories x,y] --> TE[Temporal Encoder<br/>4-layer self-attention<br/>+ velocity features]
-    NT[Neighbor Trajectories] --> SE[Social Encoder<br/>3-layer cross-attention<br/>+ relative features]
-    TE --> GF[Gated Fusion<br/>sigmoid blending]
-    SE --> GF
-    GF --> DEC[Diffusion Trajectory Decoder<br/>DDPM 100 steps, cosine β<br/>6-layer conditional denoiser<br/>+ DDIM accelerated sampling]
-    DEC --> OUT[K=20 Diverse Trajectory Samples<br/>Best-of-K eval]
+    obs["Observed Trajectories<br/>(x, y)"]
+    nbr["Neighbor Trajectories"]
+
+    obs --> te["Temporal Encoder<br/>4-layer self-attention<br/>+ velocity features"]
+    nbr --> se["Social Encoder<br/>3-layer cross-attention<br/>+ relative features"]
+
+    te --> gf["Gated Fusion<br/>sigmoid blending"]
+    se --> gf
+
+    gf --> dd["Diffusion Trajectory Decoder<br/>DDPM (100 steps, cosine β)<br/>6-layer conditional denoiser<br/>+ DDIM accelerated sampling"]
+
+    dd --> out["K = 20 Diverse Trajectory Samples<br/>(Best-of-K eval)"]
 ```
 
 ### Model Parameters (670K total)
