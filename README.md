@@ -228,7 +228,7 @@ MotionTransformer/
 │   ├── analysis.py                    # Ablation study (4 variants)
 │   └── generate_figures.py            # Figure generation
 ├── tests/
-│   └── test_model.py                  # Unit tests (all pass ✓)
+│   └── test_model.py                  # Unit tests (all pass )
 └── results/
     ├── checkpoints/best_model.pt      # Trained model weights
     ├── figures/                        # 11 publication-quality figures
