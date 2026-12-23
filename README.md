@@ -19,34 +19,20 @@ We present **MotionTransformer**, a novel architecture combining Temporal-Social
 
 ## Architecture
 
-```
-    Observed Trajectories (x,y)          Neighbor Trajectories
-               │                                  │
-               ▼                                  ▼
-    ┌─────────────────────┐           ┌─────────────────────┐
-    │  Temporal Encoder   │           │   Social Encoder    │
-    │  4-layer self-attn  │           │  3-layer cross-attn │
-    │  + velocity features│           │  + relative features│
-    └──────────┬──────────┘           └──────────┬──────────┘
-               │                                  │
-               └──────────┬───────────────────────┘
-                          ▼
-                ┌───────────────────┐
-                │   Gated Fusion    │
-                │  sigmoid blending │
-                └────────┬──────────┘
-                         ▼
-          ┌───────────────────────────────┐
-          │  Diffusion Trajectory Decoder │
-          │  DDPM (100 steps, cosine β)   │
-          │  6-layer conditional denoiser │
-          │  + DDIM accelerated sampling  │
-          └──────────────┬────────────────┘
-                         ▼
-          ┌───────────────────────────────┐
-          │  K = 20 Diverse Trajectory    │
-          │  Samples (Best-of-K eval)     │
-          └───────────────────────────────┘
+```mermaid
+flowchart TD
+    obs["Observed Trajectories<br/>(x, y)"]
+    nbr["Neighbor Trajectories"]
+
+    obs --> te["Temporal Encoder<br/>4-layer self-attention<br/>+ velocity features"]
+    nbr --> se["Social Encoder<br/>3-layer cross-attention<br/>+ relative features"]
+
+    te --> gf["Gated Fusion<br/>sigmoid blending"]
+    se --> gf
+
+    gf --> dd["Diffusion Trajectory Decoder<br/>DDPM (100 steps, cosine β)<br/>6-layer conditional denoiser<br/>+ DDIM accelerated sampling"]
+
+    dd --> out["K = 20 Diverse Trajectory Samples<br/>(Best-of-K eval)"]
 ```
 
 ### Model Parameters (670K total)
